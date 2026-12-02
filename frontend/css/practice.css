@@ -1,0 +1,125 @@
+.practice-modal {
+    width: min(760px, calc(100vw - 32px));
+    max-height: min(90vh, 900px);
+}
+
+.practice-modal .modal-header {
+    align-items: flex-start;
+}
+
+.practice-eyebrow,
+.practice-timer-label {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.practice-composer {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+}
+
+.practice-body {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.practice-session-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm) var(--space-md);
+}
+
+.practice-session-fields .form-group {
+    min-width: 0;
+}
+
+.practice-notes-field {
+    grid-column: 1 / -1;
+}
+
+.practice-notes-field textarea {
+    resize: vertical;
+}
+
+.practice-timer-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-overlay);
+}
+
+.practice-timer-card > div:first-child {
+    display: grid;
+    gap: 4px;
+}
+
+#practice-timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.practice-timer-card > p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .88rem;
+}
+
+.practice-actions {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.practice-actions button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.practice-history h3 {
+    margin: 0 0 var(--space-xs);
+    font-size: 1rem;
+}
+
+.practice-history-row {
+    padding: var(--space-sm) 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.practice-history-row time {
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.practice-history-row p,
+.practice-empty {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: .85rem;
+}
+
+.practice-history-row .practice-history-note {
+    color: var(--text-main);
+    white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+    .practice-session-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-timer-card {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .practice-actions button {
+        flex: 1;
+    }
+}

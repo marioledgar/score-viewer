@@ -1,0 +1,340 @@
+/* Playlist Sidebar */
+.playlist-panel {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    background-color: var(--bg-card);
+    border-right: 1px solid hsla(0, 0%, 50%, 0.1);
+    backdrop-filter: blur(var(--blur-lg));
+    -webkit-backdrop-filter: blur(var(--blur-lg));
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow), background-color var(--transition-theme), border-color var(--transition-theme);
+    overflow: hidden;
+}
+
+body.playlist-panel-open .playlist-panel {
+    transform: translateX(0);
+}
+
+.playlist-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+    border-bottom: 1px solid hsla(0, 0%, 50%, 0.1);
+    flex-shrink: 0;
+}
+
+.playlist-panel-header h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.playlist-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-xs) var(--space-xs);
+}
+
+.playlist-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-sm);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    position: relative;
+}
+
+.playlist-item:hover {
+    background-color: hsla(0, 0%, 50%, 0.08);
+}
+
+.playlist-item.active {
+    background-color: hsla(38, 90%, 58%, 0.1);
+    color: var(--accent);
+}
+
+.playlist-item-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+.playlist-item-name {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.playlist-item-count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: hsla(0, 0%, 50%, 0.1);
+    padding: 2px 8px;
+    border-radius: var(--radius-xl);
+    flex-shrink: 0;
+}
+
+.playlist-item.active .playlist-item-count {
+    background-color: hsla(38, 90%, 58%, 0.15);
+    color: var(--accent);
+}
+
+/* Playlist item menu button */
+.playlist-item-menu-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.playlist-item:hover .playlist-item-menu-btn {
+    opacity: 1;
+}
+
+.playlist-item-menu-btn:hover {
+    background-color: hsla(0, 0%, 50%, 0.15);
+    color: var(--text-main);
+}
+
+/* Playlist dropdown menu */
+.playlist-dropdown {
+    position: absolute;
+    right: var(--space-xs);
+    top: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid hsla(0, 0%, 50%, 0.2);
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 25px -5px hsla(0, 0%, 0%, 0.3);
+    z-index: 20;
+    min-width: 140px;
+    padding: var(--space-2xs);
+    animation: playlist-dropdown-in 0.12s ease-out;
+    backdrop-filter: blur(var(--blur-md));
+    transition: background-color var(--transition-theme), border-color var(--transition-theme);
+}
+
+@keyframes playlist-dropdown-in {
+    from { transform: scale(0.95) translateY(-4px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.playlist-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    width: 100%;
+    text-align: left;
+    transition: background-color var(--transition-fast);
+}
+
+.playlist-dropdown-item:hover {
+    background-color: hsla(0, 0%, 50%, 0.1);
+}
+
+.playlist-dropdown-item.danger {
+    color: hsl(0, 72%, 62%);
+}
+
+.playlist-dropdown-item.danger:hover {
+    background-color: hsla(0, 72%, 62%, 0.1);
+}
+
+/* New playlist input */
+.playlist-new-input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    margin: var(--space-xs);
+}
+
+.playlist-new-input {
+    flex: 1;
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--bg-overlay);
+    border: 1px solid hsla(0, 0%, 50%, 0.2);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.85rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.playlist-new-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.playlist-new-confirm {
+    background-color: var(--accent);
+    color: hsl(240, 10%, 10%);
+    border: none;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.playlist-new-confirm:hover {
+    background-color: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+/* "All Scores" item */
+.playlist-item-all {
+    border-bottom: 1px solid hsla(0, 0%, 50%, 0.1);
+    margin-bottom: var(--space-xs);
+    padding-bottom: var(--space-sm);
+}
+
+/* Toggle button highlight */
+.btn-icon.playlist-active {
+    color: var(--accent);
+}
+
+/* Rename input inline */
+.playlist-rename-input {
+    flex: 1;
+    padding: 2px var(--space-xs);
+    background-color: var(--bg-overlay);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.playlist-rename-input:focus {
+    outline: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .playlist-panel {
+        width: 100%;
+    }
+}
+
+/* Folder Styling (Main Page Grid) */
+.folders-section {
+    margin-bottom: 2rem;
+    padding: 0 var(--space-sm);
+    animation: fadeIn var(--transition-slow) ease-out;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+}
+
+.folders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: 1.5rem;
+}
+
+.folder-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    background-color: var(--bg-card);
+    border: 1px solid hsla(0, 0%, 50%, 0.1);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    cursor: pointer;
+    transition: all var(--transition-medium);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glassmorphism subtle hover */
+.folder-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 15px -3px hsla(38, 90%, 58%, 0.15), 0 4px 6px -2px hsla(38, 90%, 58%, 0.05);
+    background-color: hsla(38, 90%, 58%, 0.03);
+}
+
+.folder-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    transition: transform var(--transition-medium);
+}
+
+.folder-card:hover .folder-icon {
+    transform: scale(1.1);
+}
+
+.folder-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0; /* truncate child text */
+}
+
+.folder-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.folder-count {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+

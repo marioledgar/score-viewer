@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Score Viewer">
+  <rect width="64" height="64" rx="14" fill="#12131a"/>
+  <circle cx="28" cy="43" r="8" fill="#f0a43a"/>
+  <path d="M36 16v23.5c0 4.7-3.8 8.5-8.5 8.5S19 44.2 19 39.5s3.8-8.5 8.5-8.5c2 0 3.9.7 5.4 1.9V20.5l12-2.7v6.2L36 26.3z" fill="#f0a43a"/>
+  <path d="M36 16v23.5c0 4.7-3.8 8.5-8.5 8.5S19 44.2 19 39.5s3.8-8.5 8.5-8.5c2 0 3.9.7 5.4 1.9V20.5l12-2.7v6.2L36 26.3z" fill="none" stroke="#ffe7be" stroke-width="1.5" opacity="0.4"/>
+</svg>

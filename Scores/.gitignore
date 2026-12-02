@@ -1,0 +1,3 @@
+# Keep the personal score library, recordings, thumbnails, and local database out of Git.
+*
+!.gitignore

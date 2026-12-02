@@ -1,0 +1,311 @@
+/* Share Modal Styles */
+
+.share-modal {
+    max-width: 580px;
+    width: 100%;
+}
+
+/* Tabs */
+.share-tabs {
+    display: flex;
+    gap: var(--space-xs);
+    padding: 0 var(--space-lg);
+    border-bottom: 1px solid hsla(0, 0%, 50%, 0.15);
+    background-color: var(--bg-card);
+}
+
+.share-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.share-tab:hover {
+    color: var(--text-main);
+}
+
+.share-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+/* Score Summary Card */
+.share-score-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--bg-overlay);
+    border-radius: var(--radius-md);
+    border: 1px solid hsla(0, 0%, 50%, 0.15);
+}
+
+.share-score-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.share-score-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.share-score-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.share-score-composer {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Attachment Pill */
+.share-attachment-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background-color: hsla(0, 72%, 62%, 0.12);
+    border: 1px solid hsla(0, 72%, 62%, 0.3);
+    color: hsl(0, 72%, 65%);
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+html[data-theme="light"] .share-attachment-pill {
+    background-color: hsla(0, 72%, 62%, 0.1);
+    color: hsl(0, 72%, 45%);
+}
+
+.share-attachment-size {
+    opacity: 0.75;
+    font-size: 0.75rem;
+}
+
+/* Alert / Warning Banner */
+.share-alert {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    line-height: 1.4;
+}
+
+.share-alert-warning {
+    background-color: hsla(38, 90%, 58%, 0.12);
+    border: 1px solid hsla(38, 90%, 58%, 0.3);
+    color: var(--text-main);
+}
+
+.share-alert-warning a {
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Checkbox Label for Send as Link */
+.share-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.875rem;
+    color: var(--text-main);
+    cursor: pointer;
+    user-select: none;
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--bg-overlay);
+    border-radius: var(--radius-md);
+    border: 1px solid hsla(0, 0%, 50%, 0.15);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.share-checkbox-label:hover {
+    background-color: hsla(0, 0%, 50%, 0.12);
+}
+
+.share-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Divider with Label */
+.share-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: var(--space-xs) 0;
+}
+
+.share-divider::before,
+.share-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid hsla(0, 0%, 50%, 0.2);
+}
+
+.share-divider span {
+    padding: 0 var(--space-sm);
+}
+
+/* Device share buttons grid */
+.share-device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-xs);
+}
+
+.btn-device-share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: var(--bg-overlay);
+    border: 1px solid hsla(0, 0%, 50%, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-device-share:hover {
+    background-color: hsla(0, 0%, 50%, 0.15);
+    border-color: var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+.btn-device-share.primary-device {
+    background-color: hsla(38, 90%, 58%, 0.15);
+    border-color: var(--accent);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.btn-device-share.primary-device:hover {
+    background-color: hsla(38, 90%, 58%, 0.25);
+}
+
+/* Password wrapper with reveal button */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper .form-input {
+    padding-right: 42px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+}
+
+.password-toggle-btn:hover {
+    color: var(--text-main);
+}
+
+/* Status message banner (test result) */
+.share-test-result {
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.share-test-result.success {
+    background-color: hsla(152, 60%, 48%, 0.12);
+    border: 1px solid hsla(152, 60%, 48%, 0.3);
+    color: hsl(152, 60%, 45%);
+}
+
+.share-test-result.error {
+    background-color: hsla(0, 72%, 62%, 0.12);
+    border: 1px solid hsla(0, 72%, 62%, 0.3);
+    color: hsl(0, 72%, 55%);
+}
+
+/* Helper note */
+.share-help-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--bg-overlay);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent);
+}
+
+/* Viewer Share Button styling */
+.viewer-btn-share {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--space-2xs) var(--space-sm);
+    font-size: 0.875rem;
+    color: hsl(0, 0%, 98%);
+    background-color: hsla(0, 0%, 100%, 0.08);
+    border: 1px solid hsla(0, 0%, 100%, 0.2);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.viewer-btn-share:hover {
+    background-color: hsla(0, 0%, 100%, 0.16);
+    border-color: hsla(0, 0%, 100%, 0.35);
+}
+
+@media (max-width: 600px) {
+    .share-device-grid {
+        grid-template-columns: 1fr;
+    }
+    .share-modal {
+        max-height: 95vh;
+    }
+}
