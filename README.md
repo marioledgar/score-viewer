@@ -16,6 +16,7 @@ Built with FastAPI (Python) and Vanilla JavaScript.
 - **Practice Sessions** — Time a session, record movement, part, tempo, passage, and notes, then review recent practice for each score.
 - **Consistent Text Entry** — Reuse titles, keys, movement names, part labels, editions, and other values already in your library while keeping fields editable.
 - **Share PDF by Email** — Send scores directly via email (built-in SMTP) or using your device's native Mail app and share sheet.
+- **System File Picker Integration (Ubuntu GNOME)** — Optional XDG Desktop Portal integration so Score Viewer appears when attaching PDFs/scores in Firefox, Gmail, WhatsApp Web, or Thunderbird, with one-click fallback to the standard file dialog.
 - **Dark/Light Mode** — Premium glassmorphic UI with theme toggle.
 - **Keyboard Shortcuts** — `/` to search, `t` to toggle theme, `n` for new score, `Esc` to close.
 
@@ -150,11 +151,27 @@ Score Viewer provides flexible options to share sheet music:
 3. **Mail Client (`mailto:`)**:
    - Opens your default email application with prefilled subject, message, and links.
 
+## Ubuntu File Picker Integration (XDG Desktop Portal)
+
+When attaching or uploading files from apps like Firefox (WhatsApp Web, Gmail) or Thunderbird on Ubuntu GNOME, Score Viewer can act as a smart file-picker option alongside the standard Ubuntu file chooser:
+
+- **Enable:** `./portal/install_portal.sh --install`
+- **Check status:** `./portal/install_portal.sh --status`
+- **Disable / revert:** `./portal/install_portal.sh --uninstall`
+
+### How it behaves
+
+- When an app asks for PDFs, audio, or general files, Score Viewer's native GTK4/Libadwaita picker opens with instant search (`composer:Mozart`, `instrument:Bassoon`, `k:191`, etc.), part selection, optional **PDF compression** (> 1.5 MB) for WhatsApp/email limits, and a **Browse Computer…** button (`Ctrl+O` / `Ctrl+B`) to switch to the regular GNOME file window.
+- Image-only uploads, folder pickers, and Save dialogs automatically pass straight through to the regular GNOME picker.
+- Works whether or not the Score Viewer web server is currently running (uses the running server at `http://127.0.0.1:8000` when available, or scans `Scores/` directly).
+- Installs only into user directories (`~/.config/` and `~/.local/share/`); no `sudo` or system files are modified.
+
 ## Tech Stack
 
 - **Backend:** Python 3, FastAPI, Uvicorn, PyMuPDF
 - **Frontend:** Vanilla JavaScript (ES Modules), HTML5, CSS3
 - **PDF Rendering:** pdf.js (loaded via CDN)
+- **Linux File Picker Portal:** GTK4, Libadwaita, XDG Desktop Portal (GDBus)
 
 ## License
 
